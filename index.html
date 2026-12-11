@@ -1,0 +1,241 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Smart Study Planner</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <header class="main-header">
+        <div>
+            <h1>📚 Smart Study Planner</h1>
+            <p>Plan your day. Track your progress. Achieve your goals.</p>
+        </div>
+
+        <button id="themeButton" onclick="toggleTheme()">🌙 Dark Mode</button>
+    </header>
+
+    <main class="container">
+
+        <section class="welcome">
+            <h2>Welcome to Your Study Space!</h2>
+            <p>Stay organized and make every study session count.</p>
+        </section>
+
+        <!-- DASHBOARD -->
+        <section class="dashboard">
+            <div class="dashboard-card">
+                <h3>Subjects</h3>
+                <p id="subjectCount">0</p>
+            </div>
+
+            <div class="dashboard-card">
+                <h3>Total Tasks</h3>
+                <p id="taskCount">0</p>
+            </div>
+
+            <div class="dashboard-card">
+                <h3>Completed Tasks</h3>
+                <p id="completedCount">0</p>
+            </div>
+        </section>
+
+        <!-- STUDY PROGRESS -->
+        <section class="section-card">
+            <h2>📈 Overall Study Progress</h2>
+
+            <div class="progress-bar">
+                <div id="progressFill"></div>
+            </div>
+
+            <p id="progressText">0% Completed</p>
+        </section>
+
+        <!-- STUDY STREAK -->
+        <section class="streak-section">
+            <h2>🔥 Study Streak</h2>
+            <h3 id="streakCount">0 Days</h3>
+            <p>Keep learning every day!</p>
+        </section>
+
+        <!-- SUBJECTS -->
+        <section class="section-card">
+            <h2>📚 My Subjects</h2>
+
+            <div class="input-group">
+                <input type="text" id="subjectInput" placeholder="Enter subject name">
+                <button onclick="addSubject()">Add Subject</button>
+            </div>
+
+            <ul id="subjectList"></ul>
+        </section>
+
+        <!-- TASKS -->
+        <section class="section-card">
+            <h2>📝 Daily Tasks</h2>
+
+            <div class="input-group">
+                <input type="text" id="taskInput" placeholder="Enter your task">
+
+                <select id="taskPriority">
+                    <option value="High">High Priority</option>
+                    <option value="Medium" selected>Medium Priority</option>
+                    <option value="Low">Low Priority</option>
+                </select>
+
+                <button onclick="addTask()">Add Task</button>
+            </div>
+
+            <div class="input-group">
+                <input type="text" id="searchTask" placeholder="Search tasks..." oninput="displayTasks()">
+
+                <select id="filterTask" onchange="displayTasks()">
+                    <option value="all">All Priorities</option>
+                    <option value="High">High</option>
+                    <option value="Medium">Medium</option>
+                    <option value="Low">Low</option>
+                </select>
+            </div>
+
+            <ul id="taskList"></ul>
+        </section>
+
+        <!-- TIMETABLE -->
+        <section class="section-card">
+            <h2>📅 Study Timetable</h2>
+
+            <div class="input-group">
+                <input type="text" id="studySubject" placeholder="Subject name">
+                <input type="date" id="studyDate">
+                <input type="time" id="studyTime">
+                <button onclick="addTimetable()">Add Schedule</button>
+            </div>
+
+            <ul id="timetableList"></ul>
+        </section>
+
+        <!-- ASSIGNMENTS -->
+        <section class="section-card">
+            <h2>📋 Assignment Tracker</h2>
+
+            <p id="assignmentAlert"></p>
+
+            <div class="assignment-stats">
+                <span>Total: <strong id="totalAssignments">0</strong></span>
+                <span>Completed: <strong id="completedAssignments">0</strong></span>
+                <span>Pending: <strong id="pendingAssignments">0</strong></span>
+            </div>
+
+            <div class="input-group">
+                <input type="text" id="assignmentName" placeholder="Assignment name">
+                <input type="text" id="assignmentSubject" placeholder="Subject">
+                <input type="date" id="assignmentDate">
+                <button onclick="addAssignment()">Add Assignment</button>
+            </div>
+
+            <div class="input-group">
+                <input type="text" id="searchAssignment" placeholder="Search assignment..." oninput="displayAssignments()">
+
+                <select id="filterAssignment" onchange="displayAssignments()">
+                    <option value="all">All Assignments</option>
+                    <option value="pending">Pending</option>
+                    <option value="completed">Completed</option>
+                </select>
+            </div>
+
+            <ul id="assignmentList"></ul>
+        </section>
+
+        <!-- POMODORO TIMER -->
+        <section class="section-card timer-section">
+            <h2>⏱️ Pomodoro Study Timer</h2>
+            <p>Focus on your studies, then take a short break.</p>
+
+            <div class="timer-modes">
+                <button onclick="setTimerMode('study')">Study – 25 min</button>
+                <button onclick="setTimerMode('break')">Break – 5 min</button>
+            </div>
+
+            <h3 id="timerMode">Study Time</h3>
+            <div id="timerDisplay">25:00</div>
+
+            <div class="timer-controls">
+                <button onclick="startTimer()">Start</button>
+                <button onclick="pauseTimer()">Pause</button>
+                <button onclick="resetTimer()">Reset</button>
+            </div>
+
+            <p id="timerMessage">Ready to focus?</p>
+        </section>
+
+        <!-- CALENDAR -->
+        <section class="section-card">
+            <h2>🗓️ Calendar View</h2>
+
+            <div class="calendar-heading">
+                <button onclick="changeMonth(-1)">❮</button>
+                <h3 id="calendarMonth"></h3>
+                <button onclick="changeMonth(1)">❯</button>
+            </div>
+
+            <div class="calendar-grid" id="calendarDays"></div>
+
+            <h3>Selected Date Events</h3>
+            <p id="selectedDateText"></p>
+            <ul id="calendarEvents"></ul>
+        </section>
+
+        <!-- WEEKLY STATISTICS -->
+        <section class="section-card">
+            <h2>📊 Weekly Study Statistics</h2>
+
+            <div class="weekly-summary">
+                <div>
+                    <h3 id="weeklyCompleted">0</h3>
+                    <p>Tasks completed</p>
+                </div>
+
+                <div>
+                    <h3 id="weeklyDays">0</h3>
+                    <p>Study days</p>
+                </div>
+            </div>
+
+            <div id="weeklyChart" class="weekly-chart"></div>
+        </section>
+
+        <!-- STUDY REMINDERS -->
+        <section class="section-card">
+            <h2>🔔 Study Reminders</h2>
+
+            <p>Set a date and time for your study reminder.</p>
+
+            <div class="input-group">
+                <input type="text" id="reminderText" placeholder="Reminder message">
+                <input type="datetime-local" id="reminderDate">
+                <button onclick="addReminder()">Add Reminder</button>
+            </div>
+
+            <button class="permission-button" onclick="enableNotifications()">
+                Enable Browser Notifications
+            </button>
+
+            <ul id="reminderList"></ul>
+
+            <p id="notificationStatus"></p>
+        </section>
+
+    </main>
+
+    <footer>
+        <p>Made with ❤️ for better learning and productivity.</p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
